@@ -24,7 +24,7 @@
     "Lifts :: Allen Peak Tram": "Lift Closed",
     "Lifts :: Becker": "Lift Open",
     "Lifts :: DeMoisy Express": "Lift Closed",
-    "Lifts :: Grizzly Carpet": "Lift Closed",
+    "Lifts :: Grizzly Carpet": "Lift Open",
     "Lifts :: John Paul Express": "Lift Closed",
     "Lifts :: Littlecat Express": "Lift Open",
     "Lifts :: Middle Bowl Express": "Lift Open",
@@ -32,7 +32,7 @@
     "Lifts :: Porcupine": "Lift Closed",
     "Lifts :: Strawberry Gondola": "Lift Closed",
     "Lifts :: Wildcat Express": "Lift Closed",
-    "Lifts :: Wildcat Handle Tow": "Lift Closed",
+    "Lifts :: Wildcat Handle Tow": "Lift Open",
     "Lifts :: Wildflower Carpet": "Lift Closed"
   },
   "trails": {
