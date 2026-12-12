@@ -31,9 +31,9 @@
     "Lifts :: Needles Gondola": "Lift Open",
     "Lifts :: Porcupine": "Lift Closed",
     "Lifts :: Strawberry Gondola": "Lift Closed",
-    "Lifts :: Wildcat Express": "Lift Closed",
+    "Lifts :: Wildcat Express": "Lift Open",
     "Lifts :: Wildcat Handle Tow": "Lift Open",
-    "Lifts :: Wildflower Carpet": "Lift Closed"
+    "Lifts :: Wildflower Carpet": "Lift Open"
   },
   "trails": {
     "John Paul :: Deane's": "Trail Closed",
@@ -64,7 +64,7 @@
     "Needles :: 3 Skis": "Trail Closed",
     "Needles :: Bash": "Trail Closed",
     "Needles :: Bear Hollow": "Trail Open",
-    "Needles :: Beaver Slide": "Trail Closed",
+    "Needles :: Beaver Slide": "Trail Open",
     "Needles :: Becker Face": "Trail Closed",
     "Needles :: Becks": "Trail Closed",
     "Needles :: Boardwalk": "Trail Open",
@@ -75,7 +75,7 @@
     "Needles :: City Hill": "Trail Closed",
     "Needles :: Dog Leg": "Trail Open",
     "Needles :: Dwayne's": "Trail Closed",
-    "Needles :: Ease-a-long": "Trail Closed",
+    "Needles :: Fro Zone": "Trail Open",
     "Needles :: Grizz": "Trail Closed",
     "Needles :: Groomed": "Trail Open",
     "Needles :: Harold's": "Trail Closed",
@@ -95,7 +95,7 @@
     "Needles :: Squirrel": "Trail Closed",
     "Needles :: Stein's": "Trail Closed",
     "Needles :: Strawberry Traverse": "Trail Closed",
-    "Needles :: Sunny Side": "Trail Closed",
+    "Needles :: Sunny Side": "Trail Open",
     "Needles :: Sunshine": "Trail Open",
     "Needles :: Sunshine Bowl": "Trail Closed",
     "Needles :: Sweet Revenge": "Trail Open",
