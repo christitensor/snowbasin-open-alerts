@@ -22,7 +22,7 @@
   },
   "lifts": {
     "Lifts :: Allen Peak Tram": "Lift Closed",
-    "Lifts :: Becker": "Lift Closed",
+    "Lifts :: Becker": "Lift Open",
     "Lifts :: DeMoisy Express": "Lift Closed",
     "Lifts :: Grizzly Carpet": "Lift Open",
     "Lifts :: John Paul Express": "Lift Open",
@@ -134,7 +134,7 @@
     "Strawberry :: The Walrus": "Trail Closed",
     "Strawberry :: Trappers Trail": "Trail Closed",
     "Strawberry :: Twist & Shout": "Trail Closed",
-    "Strawberry :: Upper Bear Springs": "Trail Open",
+    "Strawberry :: Upper Bear Springs": "Trail Closed",
     "Strawberry :: Upper Elk Ridge": "Trail Closed",
     "Strawberry :: Upper Main Street": "Trail Closed",
     "Strawberry :: WFO": "Trail Closed",
