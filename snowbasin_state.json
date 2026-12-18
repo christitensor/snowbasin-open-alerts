@@ -21,7 +21,7 @@
     "Needles :: The Wallow": "Trail Closed"
   },
   "lifts": {
-    "Lifts :: Allen Peak Tram": "Lift Closed",
+    "Lifts :: Allen Peak Tram": "Lift Open",
     "Lifts :: Becker": "Lift Open",
     "Lifts :: DeMoisy Express": "Lift Open",
     "Lifts :: Grizzly Carpet": "Lift Open",
@@ -37,12 +37,12 @@
   },
   "trails": {
     "John Paul :: Deane's": "Trail Open",
-    "John Paul :: Easter Bowl": "Trail Closed",
+    "John Paul :: Easter Bowl": "Trail Open",
     "John Paul :: Ellison's": "Trail Open",
     "John Paul :: FTS": "Trail Open",
     "John Paul :: Grizzly Downhill": "Trail Open",
     "John Paul :: Grizzly Finish": "Trail Open",
-    "John Paul :: Grizzly Start": "Trail Closed",
+    "John Paul :: Grizzly Start": "Trail Open",
     "John Paul :: Hollywood": "Trail Open",
     "John Paul :: Janis'": "Trail Open",
     "John Paul :: John Paul Face": "Trail Open",
@@ -58,7 +58,7 @@
     "John Paul :: The Jungle": "Trail Open",
     "John Paul :: Wildflower Downhill": "Trail Open",
     "John Paul :: Wildflower Finish": "Trail Open",
-    "John Paul :: Wildflower Start": "Trail Closed",
+    "John Paul :: Wildflower Start": "Trail Open",
     "Needles :: 119": "Trail Open",
     "Needles :: 25th St.": "Trail Open",
     "Needles :: 3 Skis": "Trail Open",
