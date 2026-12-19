@@ -1,5 +1,21 @@
 {
+  "groomed_alerted_set": [
+    "Needles :: Bear Hollow",
+    "Needles :: Bullwinkle",
+    "Needles :: City Hill",
+    "Needles :: Dog Leg",
+    "Needles :: Littlecat",
+    "Needles :: Needles",
+    "Needles :: Needles Way",
+    "Needles :: Penny Lane",
+    "Needles :: Porcupine Traverse",
+    "Needles :: Powder Puff",
+    "Needles :: School Hill",
+    "Needles :: Slo Road",
+    "Needles :: Sweet Revenge",
+    "Porcupine :: Middle Bowl Traverse"
+  ],
   "interval_minutes": 5,
-  "last_checked": 1797656056.0757394,
+  "last_checked": 1797656423.5350754,
   "last_update_id": 955735226
 }
