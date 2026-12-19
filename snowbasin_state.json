@@ -22,8 +22,10 @@
   },
   "groomed": [
     "Needles :: Bear Hollow",
+    "Needles :: Boardwalk",
     "Needles :: Bullwinkle",
     "Needles :: City Hill",
+    "Needles :: Dan's Run",
     "Needles :: Dog Leg",
     "Needles :: Ease-a-long",
     "Needles :: Herbert's",
@@ -34,9 +36,18 @@
     "Needles :: Porcupine Traverse",
     "Needles :: Powder Puff",
     "Needles :: School Hill",
+    "Needles :: Showboat",
     "Needles :: Slo Road",
     "Needles :: Sweet Revenge",
-    "Porcupine :: Middle Bowl Traverse"
+    "Needles :: Willow",
+    "Porcupine :: Middle Bowl Traverse",
+    "Porcupine :: Porky Face",
+    "Strawberry :: Lower Bear Springs",
+    "Strawberry :: Lower Main Street",
+    "Strawberry :: Mid Main Street",
+    "Strawberry :: Trappers Trail",
+    "Strawberry :: Upper Bear Springs",
+    "Strawberry :: Upper Elk Ridge"
   ],
   "lifts": {
     "Lifts :: Allen Peak Tram": "Lift Open",

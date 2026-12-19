@@ -15,11 +15,13 @@
     "Needles :: Sweet Revenge",
     "Porcupine :: Middle Bowl Traverse"
   ],
-  "groomed_pending_last_change": 1797709875.6324816,
+  "groomed_pending_last_change": 1797710550.2079372,
   "groomed_pending_set": [
     "Needles :: Bear Hollow",
+    "Needles :: Boardwalk",
     "Needles :: Bullwinkle",
     "Needles :: City Hill",
+    "Needles :: Dan's Run",
     "Needles :: Dog Leg",
     "Needles :: Ease-a-long",
     "Needles :: Herbert's",
@@ -30,12 +32,21 @@
     "Needles :: Porcupine Traverse",
     "Needles :: Powder Puff",
     "Needles :: School Hill",
+    "Needles :: Showboat",
     "Needles :: Slo Road",
     "Needles :: Sweet Revenge",
-    "Porcupine :: Middle Bowl Traverse"
+    "Needles :: Willow",
+    "Porcupine :: Middle Bowl Traverse",
+    "Porcupine :: Porky Face",
+    "Strawberry :: Lower Bear Springs",
+    "Strawberry :: Lower Main Street",
+    "Strawberry :: Mid Main Street",
+    "Strawberry :: Trappers Trail",
+    "Strawberry :: Upper Bear Springs",
+    "Strawberry :: Upper Elk Ridge"
   ],
   "groomed_pending_since": 1797709875.6324816,
   "interval_minutes": 5,
-  "last_checked": 1797710233.6581192,
+  "last_checked": 1797710550.2079372,
   "last_update_id": 955735226
 }
