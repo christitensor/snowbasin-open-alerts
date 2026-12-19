@@ -2,7 +2,15 @@ import json
 import os
 import re
 import time
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
+
+try:
+    from zoneinfo import ZoneInfo
+
+    MOUNTAIN_TZ = ZoneInfo("America/Denver")
+except Exception:  # no tzdata on the runner; groomed alerts are a winter feature
+    MOUNTAIN_TZ = timezone(timedelta(hours=-7), "MST")
 
 import requests
 from bs4 import BeautifulSoup
@@ -76,6 +84,9 @@ HOUR_RANGE_REGEX = re.compile(
 
 
 def normalize_text(s: str) -> str:
+    # Drop icon-font glyphs (private-use area, e.g. the groomed "G" U+E911 and
+    # difficulty markers) so lines read as plain words: "Groomed", "Trail Open".
+    s = re.sub(r"[\ue000-\uf8ff]", " ", s)
     # Normalize non-breaking spaces and a couple other common "special spaces"
     s = s.replace("\xa0", " ").replace("\u2009", " ").replace("\u202f", " ")
     # Collapse whitespace
@@ -136,10 +147,18 @@ def is_gate_row(group: str, name: str) -> bool:
     return False
 
 
-def parse_report(lines: List[str]) -> Tuple[Dict[str, str], Dict[str, str], Dict[str, str]]:
+# Per-trail attribute lines that render AFTER the status line (3rd/4th cell of
+# the trail row). They describe the trail above them; they are never a name.
+# Before this was handled, "Groomed" became the next trail's name, which both
+# created bogus "{group} :: Groomed" state entries and hid every trail that
+# followed a groomed one from open alerts.
+ATTRIBUTE_LINES = {"Groomed", "Snowmaking in Effect"}
+
+
+def parse_report(lines: List[str]) -> Tuple[Dict[str, str], Dict[str, str], Dict[str, str], List[str]]:
     """
     Walks the flattened page text and pulls out (lifts, trails, gates) dicts of
-    "{group} :: {name}" -> status.
+    "{group} :: {name}" -> status, plus the sorted list of groomed trail keys.
 
     Each accordion section on the page is preceded by a "Toggle accordion" line whose
     header (the group name, e.g. "Lifts", "Trails", "Bike Park", "Access Gates") is the
@@ -149,15 +168,18 @@ def parse_report(lines: List[str]) -> Tuple[Dict[str, str], Dict[str, str], Dict
     lifts: Dict[str, str] = {}
     trails: Dict[str, str] = {}
     gates: Dict[str, str] = {}
+    groomed: List[str] = []
 
     group: Optional[str] = None
     prev_line = ""
     buffer: List[str] = []
+    last_trail_key: Optional[str] = None  # trail whose status line we just read
 
     for ln in lines:
         if ln == "Toggle accordion":
             group = prev_line
             buffer = []
+            last_trail_key = None
             prev_line = ln
             continue
 
@@ -175,6 +197,14 @@ def parse_report(lines: List[str]) -> Tuple[Dict[str, str], Dict[str, str], Dict
         if HOUR_RANGE_REGEX.match(ln):
             continue
 
+        if ln in ATTRIBUTE_LINES:
+            # Only attach when it directly follows a trail status line. The
+            # Trail Key legend also contains a bare "Groomed" line, but there
+            # last_trail_key is None (reset at the accordion header).
+            if ln == "Groomed" and last_trail_key and last_trail_key not in groomed:
+                groomed.append(last_trail_key)
+            continue
+
         token_kind = STATUS_TOKENS.get(ln)
         if token_kind is None:
             buffer.append(ln)
@@ -190,26 +220,34 @@ def parse_report(lines: List[str]) -> Tuple[Dict[str, str], Dict[str, str], Dict
 
         if token_kind == "gates" or is_gate_row(group, name):
             gates[key] = ln
+            last_trail_key = None
         elif token_kind == "lifts":
             lifts[key] = ln
+            last_trail_key = None
         else:
             trails[key] = ln
+            last_trail_key = key
 
-    return lifts, trails, gates
+    return lifts, trails, gates, sorted(groomed)
 
 
-def load_state() -> Dict[str, Dict[str, str]]:
+def load_state() -> Dict:
     if not os.path.exists(STATE_FILE):
-        return {"lifts": {}, "trails": {}, "gates": {}}
+        return {"lifts": {}, "trails": {}, "gates": {}, "groomed": None}
     with open(STATE_FILE, "r", encoding="utf-8") as f:
         state = json.load(f)
     state.setdefault("lifts", {})
     state.setdefault("trails", {})
     state.setdefault("gates", {})
+    # No "groomed" key = state written by the pre-groomed parser. Keep it None
+    # (not []) so main() can run one silent migration pass: the fixed parser
+    # suddenly sees ~14 already-open trails the old one hid, and without this
+    # they would all fire as false "newly open" alerts.
+    state.setdefault("groomed", None)
     return state
 
 
-def save_state(state: Dict[str, Dict[str, str]]) -> None:
+def save_state(state: Dict) -> None:
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2, sort_keys=True)
 
@@ -382,6 +420,87 @@ def build_notification_text(newly_open_lifts: List[str], newly_open_trails: List
     return "Open: " + ", ".join(counts)
 
 
+def build_groomed_text(groomed: List[str]) -> str:
+    names = [display_name(k) for k in groomed]
+    return f"Groomed ({len(names)}): " + ", ".join(names)
+
+
+# Groomed alerts are capped to once each morning (Chris, Dec 18, 2026). The
+# tracker checks every few minutes and Snowbasin may post the groomed list
+# incrementally, so a change is held as "pending" until the set has been
+# stable for GROOMED_STABLE_MINUTES (or GROOMED_MAX_DELAY_MINUTES since the
+# first change, whichever comes first), then sent once inside the morning
+# window. Changes detected outside the window, or after that morning's alert
+# already went out, stay pending and go out the next morning if the set still
+# differs from the last alerted one -- held, not lost, and never more than
+# one groomed alert per Denver calendar day.
+GROOMED_WINDOW_START_HOUR = 6
+GROOMED_WINDOW_END_HOUR = 12
+GROOMED_STABLE_MINUTES = 30
+GROOMED_MAX_DELAY_MINUTES = 90
+
+
+def _local_dt(epoch: float) -> datetime:
+    return datetime.fromtimestamp(epoch, tz=MOUNTAIN_TZ)
+
+
+def baseline_groomed(bot_cfg: Dict, groomed: List[str]) -> None:
+    """First run / migration: today's list is the baseline, not an alert."""
+    bot_cfg["groomed_alerted_set"] = list(groomed)
+    for field in ("groomed_pending_since", "groomed_pending_last_change", "groomed_pending_set"):
+        bot_cfg.pop(field, None)
+
+
+def update_groomed_pending(bot_cfg: Dict, groomed: List[str], now: float) -> bool:
+    """Record a groomed-set change as pending; True if an alert is owed."""
+    if not groomed:
+        # Empty parse is a layout/summer artifact, never a change.
+        return bool(bot_cfg.get("groomed_pending_since"))
+    alerted = bot_cfg.get("groomed_alerted_set")
+    if alerted is not None and set(groomed) == set(alerted):
+        for field in ("groomed_pending_since", "groomed_pending_last_change", "groomed_pending_set"):
+            bot_cfg.pop(field, None)
+        return False
+    if bot_cfg.get("groomed_pending_set") != list(groomed):
+        if not bot_cfg.get("groomed_pending_since"):
+            bot_cfg["groomed_pending_since"] = now
+        bot_cfg["groomed_pending_last_change"] = now
+        bot_cfg["groomed_pending_set"] = list(groomed)
+    return True
+
+
+def groomed_alert_due(bot_cfg: Dict, now: float) -> bool:
+    since = bot_cfg.get("groomed_pending_since")
+    if not since:
+        return False
+    local = _local_dt(now)
+    if bot_cfg.get("groomed_alert_date") == local.date().isoformat():
+        return False  # already sent this morning
+    last_change = bot_cfg.get("groomed_pending_last_change", since)
+    settled = (
+        now - last_change >= GROOMED_STABLE_MINUTES * 60
+        or now - since >= GROOMED_MAX_DELAY_MINUTES * 60
+    )
+    if not settled:
+        return False
+    if GROOMED_WINDOW_START_HOUR <= local.hour < GROOMED_WINDOW_END_HOUR:
+        return True
+    # A change that began this morning but only settled after noon still goes
+    # out today; anything first seen in the afternoon/evening waits for the
+    # next morning window.
+    since_local = _local_dt(since)
+    return (
+        since_local.date() == local.date()
+        and GROOMED_WINDOW_START_HOUR <= since_local.hour < GROOMED_WINDOW_END_HOUR
+        and local.hour >= GROOMED_WINDOW_END_HOUR
+    )
+
+
+def mark_groomed_alerted(bot_cfg: Dict, groomed: List[str], now: float) -> None:
+    bot_cfg["groomed_alert_date"] = _local_dt(now).date().isoformat()
+    baseline_groomed(bot_cfg, groomed)
+
+
 def report_problem(bot_cfg: Dict, problem: str) -> None:
     # Logged as a GitHub warning (visible in the run, but the run still succeeds) and sent
     # to Telegram only once per outage, so a broken site can't spam anyone.
@@ -427,13 +546,14 @@ def main():
         report_problem(bot_cfg, f"couldn't load the mountain report ({e.__class__.__name__})")
         return
 
-    lifts, trails, gates = parse_report(lines)
+    lifts, trails, gates, groomed = parse_report(lines)
 
     if DEBUG:
         print(f"Total lines: {len(lines)}")
         print(f"Parsed lifts: {len(lifts)}")
         print(f"Parsed trails (excluding gates): {len(trails)}")
         print(f"Parsed gates: {len(gates)}")
+        print(f"Parsed groomed: {len(groomed)}")
         print("Sample parsed lifts:", list(lifts.items())[:5])
         print("Sample parsed trails:", list(trails.items())[:5])
         print("Sample parsed gates:", list(gates.items())[:10])
@@ -450,10 +570,12 @@ def main():
         save_bot_config(bot_cfg)
         telegram_notify("Snowbasin watcher is reading the mountain report again ✅")
 
-    current = {"lifts": lifts, "trails": trails, "gates": gates}
+    current = {"lifts": lifts, "trails": trails, "gates": gates, "groomed": groomed}
 
     prev = load_state()
     first_run = (not prev["lifts"] and not prev["trails"] and not prev["gates"])
+    # One silent pass when upgrading from pre-groomed state (see load_state).
+    migrating = prev.get("groomed") is None and not first_run
 
     newly_open_lifts = sorted(k for k, v in lifts.items() if v == "Lift Open" and prev["lifts"].get(k) != v)
     newly_open_trails = sorted(k for k, v in trails.items() if v == "Trail Open" and prev["trails"].get(k) != v)
@@ -465,14 +587,41 @@ def main():
     save_state(current)
 
     if first_run:
+        baseline_groomed(bot_cfg, groomed)
+        save_bot_config(bot_cfg)
         print("Initialized state; no notification on first run.")
         return
 
-    if not newly_open_lifts and not newly_open_trails and not newly_open_gates:
-        print("No new opens.")
+    if migrating:
+        baseline_groomed(bot_cfg, groomed)
+        save_bot_config(bot_cfg)
+        print("Migrated state to groomed-aware format; no notification this pass.")
         return
 
-    telegram_notify(build_notification_text(newly_open_lifts, newly_open_trails, newly_open_gates))
+    # Full groomed list, capped to once each morning (see groomed_alert_due).
+    # An empty parse never alerts: that is a layout/summer-report artifact,
+    # not "nothing is groomed".
+    groomed_pending = update_groomed_pending(bot_cfg, groomed, now)
+    groomed_due = groomed_pending and groomed_alert_due(bot_cfg, now)
+    if groomed_due:
+        mark_groomed_alerted(bot_cfg, groomed, now)
+    # Persist pending/alerted bookkeeping even when nothing is sent, so a
+    # held groomed change survives to the next check (and the next morning).
+    save_bot_config(bot_cfg)
+
+    if not newly_open_lifts and not newly_open_trails and not newly_open_gates and not groomed_due:
+        if groomed_pending:
+            print("No new opens; groomed list changed, holding for the once-each-morning alert.")
+        else:
+            print("No new opens; groomed list unchanged.")
+        return
+
+    parts = []
+    if newly_open_lifts or newly_open_trails or newly_open_gates:
+        parts.append(build_notification_text(newly_open_lifts, newly_open_trails, newly_open_gates))
+    if groomed_due:
+        parts.append(build_groomed_text(groomed))
+    telegram_notify("\n".join(parts))
     print("Notification sent.")
 
 
