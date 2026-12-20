@@ -1,6 +1,6 @@
 {
   "gates": {
-    "Access Gates :: Easter Bowl Gate": "Trail Closed",
+    "Access Gates :: Easter Bowl Gate": "Trail Open",
     "Access Gates :: Flank Gate": "Trail Open",
     "Access Gates :: Lone Tree Gate": "Trail Closed",
     "Access Gates :: Lower Demoisy Gate": "Trail Open",
@@ -42,7 +42,6 @@
     "Needles :: Sweet Revenge",
     "Needles :: Willow",
     "Porcupine :: Middle Bowl Traverse",
-    "Porcupine :: Porky Face",
     "Strawberry :: Lower Bear Springs",
     "Strawberry :: Lower Main Street",
     "Strawberry :: Mid Main Street",
@@ -151,7 +150,7 @@
     "Porcupine :: Rainer's Run": "Trail Open",
     "Porcupine :: Surprise": "Trail Closed",
     "Porcupine :: The Flank": "Trail Open",
-    "Strawberry :: Carnahan's": "Trail Open",
+    "Strawberry :: Carnahan's": "Trail Closed",
     "Strawberry :: Coyote Bowl": "Trail Closed",
     "Strawberry :: Gordon's": "Trail Open",
     "Strawberry :: Gordon's Gully": "Trail Open",
