@@ -1,22 +1,6 @@
 {
+  "groomed_alert_date": "2026-12-20",
   "groomed_alerted_set": [
-    "Needles :: Bear Hollow",
-    "Needles :: Bullwinkle",
-    "Needles :: City Hill",
-    "Needles :: Dog Leg",
-    "Needles :: Littlecat",
-    "Needles :: Needles",
-    "Needles :: Needles Way",
-    "Needles :: Penny Lane",
-    "Needles :: Porcupine Traverse",
-    "Needles :: Powder Puff",
-    "Needles :: School Hill",
-    "Needles :: Slo Road",
-    "Needles :: Sweet Revenge",
-    "Porcupine :: Middle Bowl Traverse"
-  ],
-  "groomed_pending_last_change": 1797711620.0356169,
-  "groomed_pending_set": [
     "Needles :: Bear Hollow",
     "Needles :: Boardwalk",
     "Needles :: Bullwinkle",
@@ -46,8 +30,7 @@
     "Strawberry :: Upper Bear Springs",
     "Strawberry :: Upper Elk Ridge"
   ],
-  "groomed_pending_since": 1797709875.6324816,
   "interval_minutes": 5,
-  "last_checked": 1797771317.1613095,
+  "last_checked": 1797771619.6658368,
   "last_update_id": 955735227
 }
