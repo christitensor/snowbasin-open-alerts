@@ -30,7 +30,7 @@
     "Strawberry :: Upper Bear Springs",
     "Strawberry :: Upper Elk Ridge"
   ],
-  "groomed_pending_last_change": 1797780673.7298338,
+  "groomed_pending_last_change": 1797783498.1591187,
   "groomed_pending_set": [
     "Needles :: Bear Hollow",
     "Needles :: Boardwalk",
@@ -57,11 +57,10 @@
     "Strawberry :: Lower Main Street",
     "Strawberry :: Mid Main Street",
     "Strawberry :: Trappers Trail",
-    "Strawberry :: Upper Bear Springs",
     "Strawberry :: Upper Elk Ridge"
   ],
   "groomed_pending_since": 1797780673.7298338,
   "interval_minutes": 5,
-  "last_checked": 1797783196.981656,
+  "last_checked": 1797783498.1591187,
   "last_update_id": 955735227
 }
