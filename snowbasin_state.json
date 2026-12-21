@@ -15,7 +15,7 @@
     "Access Gates :: Surprise Gate": "Trail Closed",
     "Access Gates :: The Burn Gate": "Trail Closed",
     "Access Gates :: The Wallow": "Trail Closed",
-    "Access Gates :: Tram Gate": "Trail Closed",
+    "Access Gates :: Tram Gate": "Trail Open",
     "Access Gates :: Upper Mt Ogden Bowl Gate": "Trail Closed",
     "Access Gates :: Upper Sister's Gate": "Trail Closed",
     "Needles :: The Wallow": "Trail Closed"
@@ -49,7 +49,7 @@
     "Strawberry :: Upper Elk Ridge"
   ],
   "lifts": {
-    "Lifts :: Allen Peak Tram": "Lift Delayed",
+    "Lifts :: Allen Peak Tram": "Lift Open",
     "Lifts :: Becker": "Lift Open",
     "Lifts :: DeMoisy Express": "Lift Open",
     "Lifts :: Grizzly Carpet": "Lift Open",
@@ -70,7 +70,7 @@
     "John Paul :: FTS": "Trail Open",
     "John Paul :: Grizzly Downhill": "Trail Open",
     "John Paul :: Grizzly Finish": "Trail Open",
-    "John Paul :: Grizzly Start": "Trail Closed",
+    "John Paul :: Grizzly Start": "Trail Open",
     "John Paul :: Hollywood": "Trail Open",
     "John Paul :: Janis'": "Trail Open",
     "John Paul :: John Paul Face": "Trail Open",
