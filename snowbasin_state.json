@@ -53,7 +53,7 @@
     "Lifts :: Allen Peak Tram": "Lift Open",
     "Lifts :: Becker": "Lift Open",
     "Lifts :: DeMoisy Express": "Lift Open",
-    "Lifts :: Grizzly Carpet": "Lift On Hold",
+    "Lifts :: Grizzly Carpet": "Lift Open",
     "Lifts :: John Paul Express": "Lift Open",
     "Lifts :: Littlecat Express": "Lift Open",
     "Lifts :: Middle Bowl Express": "Lift Open",
@@ -62,7 +62,7 @@
     "Lifts :: Strawberry Gondola": "Lift Open",
     "Lifts :: Wildcat Express": "Lift Open",
     "Lifts :: Wildcat Handle Tow": "Lift Open",
-    "Lifts :: Wildflower Carpet": "Lift On Hold"
+    "Lifts :: Wildflower Carpet": "Lift Open"
   },
   "trails": {
     "John Paul :: Deane's": "Trail Open",
