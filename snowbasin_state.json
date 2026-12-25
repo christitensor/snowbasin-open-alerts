@@ -1,7 +1,7 @@
 {
   "gates": {
     "Access Gates :: Easter Bowl Gate": "Trail Open",
-    "Access Gates :: Flank Gate": "Trail Closed",
+    "Access Gates :: Flank Gate": "Trail Open",
     "Access Gates :: Lone Tree Gate": "Trail Open",
     "Access Gates :: Lower Demoisy Gate": "Trail Open",
     "Access Gates :: Lower Mt Ogden Bowl Gate": "Trail Closed",
@@ -154,7 +154,7 @@
     "Porcupine :: Powderhound Bowl": "Trail Open",
     "Porcupine :: Rainer's Run": "Trail Open",
     "Porcupine :: Surprise": "Trail Closed",
-    "Porcupine :: The Flank": "Trail Closed",
+    "Porcupine :: The Flank": "Trail Open",
     "Strawberry :: Carnahan's": "Trail Closed",
     "Strawberry :: Coyote Bowl": "Trail Open",
     "Strawberry :: Gordon's": "Trail Open",
