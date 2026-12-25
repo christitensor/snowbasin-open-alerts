@@ -2,11 +2,11 @@
   "gates": {
     "Access Gates :: Easter Bowl Gate": "Trail Open",
     "Access Gates :: Flank Gate": "Trail Closed",
-    "Access Gates :: Lone Tree Gate": "Trail Open",
-    "Access Gates :: Lower Demoisy Gate": "Trail Open",
+    "Access Gates :: Lone Tree Gate": "Trail Closed",
+    "Access Gates :: Lower Demoisy Gate": "Trail Closed",
     "Access Gates :: Lower Mt Ogden Bowl Gate": "Trail Closed",
     "Access Gates :: Lower Sister's Gate": "Trail Open",
-    "Access Gates :: Middle Bowl Cirque Gate": "Trail Open",
+    "Access Gates :: Middle Bowl Cirque Gate": "Trail Closed",
     "Access Gates :: Mt Ogden Road Gate": "Trail Open",
     "Access Gates :: Needles Ridge Gate": "Trail Closed",
     "Access Gates :: No Name Peak Gate": "Trail Open",
@@ -15,9 +15,9 @@
     "Access Gates :: Surprise Gate": "Trail Closed",
     "Access Gates :: The Burn Gate": "Trail Open",
     "Access Gates :: The Wallow": "Trail Closed",
-    "Access Gates :: Tram Gate": "Trail Closed",
-    "Access Gates :: Upper Mt Ogden Bowl Gate": "Trail Open",
-    "Access Gates :: Upper Sister's Gate": "Trail Open",
+    "Access Gates :: Tram Gate": "Trail Open",
+    "Access Gates :: Upper Mt Ogden Bowl Gate": "Trail Closed",
+    "Access Gates :: Upper Sister's Gate": "Trail Closed",
     "Needles :: The Wallow": "Trail Closed"
   },
   "groomed": [
@@ -59,7 +59,7 @@
     "Lifts :: Middle Bowl Express": "Lift Open",
     "Lifts :: Needles Gondola": "Lift Open",
     "Lifts :: Porcupine": "Lift Open",
-    "Lifts :: Strawberry Gondola": "Lift Open",
+    "Lifts :: Strawberry Gondola": "Lift Delayed",
     "Lifts :: Wildcat Express": "Lift Open",
     "Lifts :: Wildcat Handle Tow": "Lift Open",
     "Lifts :: Wildflower Carpet": "Lift Open"
