@@ -1,36 +1,6 @@
 {
-  "groomed_alert_date": "2026-12-24",
+  "groomed_alert_date": "2026-12-25",
   "groomed_alerted_set": [
-    "John Paul :: Mt. Ogden Bowl Road",
-    "Needles :: Bear Hollow",
-    "Needles :: Boardwalk",
-    "Needles :: Bullwinkle",
-    "Needles :: City Hill",
-    "Needles :: Dan's Run",
-    "Needles :: Dog Leg",
-    "Needles :: Ease-a-long",
-    "Needles :: Herbert's",
-    "Needles :: Littlecat",
-    "Needles :: Needles",
-    "Needles :: Needles Way",
-    "Needles :: Penny Lane",
-    "Needles :: Porcupine Traverse",
-    "Needles :: Powder Puff",
-    "Needles :: School Hill",
-    "Needles :: Showboat",
-    "Needles :: Slo Road",
-    "Needles :: Strawberry Traverse",
-    "Needles :: Sweet Revenge",
-    "Needles :: Willow",
-    "Porcupine :: Middle Bowl Traverse",
-    "Strawberry :: Lower Bear Springs",
-    "Strawberry :: Lower Main Street",
-    "Strawberry :: Mid Main Street",
-    "Strawberry :: Trappers Trail",
-    "Strawberry :: Upper Elk Ridge"
-  ],
-  "groomed_pending_last_change": 1798219996.0220652,
-  "groomed_pending_set": [
     "John Paul :: Mt. Ogden Bowl Road",
     "Needles :: 119",
     "Needles :: Bear Hollow",
@@ -64,8 +34,7 @@
     "Strawberry :: Upper Bear Springs",
     "Strawberry :: Upper Elk Ridge"
   ],
-  "groomed_pending_since": 1798219996.0220652,
   "interval_minutes": 5,
-  "last_checked": 1798221674.7734077,
+  "last_checked": 1798221975.5406072,
   "last_update_id": 955735227
 }
