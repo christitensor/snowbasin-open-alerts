@@ -4,7 +4,7 @@
     "Access Gates :: Flank Gate": "Trail Open",
     "Access Gates :: Lone Tree Gate": "Trail Open",
     "Access Gates :: Lower Demoisy Gate": "Trail Open",
-    "Access Gates :: Lower Mt Ogden Bowl Gate": "Trail Closed",
+    "Access Gates :: Lower Mt Ogden Bowl Gate": "Trail Open",
     "Access Gates :: Lower Sister's Gate": "Trail Open",
     "Access Gates :: Middle Bowl Cirque Gate": "Trail Closed",
     "Access Gates :: Mt Ogden Road Gate": "Trail Open",
@@ -17,7 +17,7 @@
     "Access Gates :: The Wallow": "Trail Closed",
     "Access Gates :: Tram Gate": "Trail Open",
     "Access Gates :: Upper Mt Ogden Bowl Gate": "Trail Closed",
-    "Access Gates :: Upper Sister's Gate": "Trail Closed",
+    "Access Gates :: Upper Sister's Gate": "Trail Open",
     "Needles :: The Wallow": "Trail Closed"
   },
   "groomed": [
