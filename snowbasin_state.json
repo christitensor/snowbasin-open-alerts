@@ -1,6 +1,6 @@
 {
   "gates": {
-    "Access Gates :: Easter Bowl Gate": "Trail Open",
+    "Access Gates :: Easter Bowl Gate": "Trail Closed",
     "Access Gates :: Flank Gate": "Trail Open",
     "Access Gates :: Lone Tree Gate": "Trail Open",
     "Access Gates :: Lower Demoisy Gate": "Trail Open",
@@ -9,11 +9,11 @@
     "Access Gates :: Middle Bowl Cirque Gate": "Trail Closed",
     "Access Gates :: Mt Ogden Road Gate": "Trail Open",
     "Access Gates :: Needles Ridge Gate": "Trail Closed",
-    "Access Gates :: No Name Peak Gate": "Trail Open",
+    "Access Gates :: No Name Peak Gate": "Trail Closed",
     "Access Gates :: Silicone Gate": "Trail Closed",
     "Access Gates :: Sister's Ridge Gate": "Trail Closed",
     "Access Gates :: Surprise Gate": "Trail Closed",
-    "Access Gates :: The Burn Gate": "Trail Open",
+    "Access Gates :: The Burn Gate": "Trail Closed",
     "Access Gates :: The Wallow": "Trail Closed",
     "Access Gates :: Tram Gate": "Trail Open",
     "Access Gates :: Upper Mt Ogden Bowl Gate": "Trail Closed",
