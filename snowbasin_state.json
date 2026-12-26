@@ -1,6 +1,6 @@
 {
   "gates": {
-    "Access Gates :: Easter Bowl Gate": "Trail Closed",
+    "Access Gates :: Easter Bowl Gate": "Trail Open",
     "Access Gates :: Flank Gate": "Trail Closed",
     "Access Gates :: Lone Tree Gate": "Trail Open",
     "Access Gates :: Lower Demoisy Gate": "Trail Open",
@@ -9,11 +9,11 @@
     "Access Gates :: Middle Bowl Cirque Gate": "Trail Closed",
     "Access Gates :: Mt Ogden Road Gate": "Trail Open",
     "Access Gates :: Needles Ridge Gate": "Trail Closed",
-    "Access Gates :: No Name Peak Gate": "Trail Closed",
+    "Access Gates :: No Name Peak Gate": "Trail Open",
     "Access Gates :: Silicone Gate": "Trail Closed",
     "Access Gates :: Sister's Ridge Gate": "Trail Closed",
     "Access Gates :: Surprise Gate": "Trail Closed",
-    "Access Gates :: The Burn Gate": "Trail Closed",
+    "Access Gates :: The Burn Gate": "Trail Open",
     "Access Gates :: The Wallow": "Trail Closed",
     "Access Gates :: Tram Gate": "Trail Open",
     "Access Gates :: Upper Mt Ogden Bowl Gate": "Trail Closed",
@@ -104,7 +104,7 @@
     "Needles :: Becker Face": "Trail Closed",
     "Needles :: Becks": "Trail Open",
     "Needles :: Boardwalk": "Trail Open",
-    "Needles :: Bobcat Ridge": "Trail Closed",
+    "Needles :: Bobcat Ridge": "Trail Open",
     "Needles :: Bullwinkle": "Trail Open",
     "Needles :: Centennial": "Trail Open",
     "Needles :: Cirque": "Trail Open",
@@ -188,8 +188,8 @@
     "Strawberry :: White Lightning": "Trail Open",
     "Strawberry :: White Room": "Trail Open",
     "Strawberry :: Wolverine": "Trail Closed",
-    "Terrain Parks :: Blue Grouse": "Trail Closed",
-    "Terrain Parks :: Littlecat Terrain Park": "Trail Closed",
-    "Terrain Parks :: Orson's": "Trail Open"
+    "Terrain Parks :: Blue Grouse": "Trail Open",
+    "Terrain Parks :: Littlecat Terrain Park": "Trail Open",
+    "Terrain Parks :: Orson's": "Trail Closed"
   }
 }
