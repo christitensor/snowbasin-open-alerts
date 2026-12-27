@@ -18,7 +18,7 @@
     "Access Gates :: Tram Gate": "Trail Open",
     "Access Gates :: Upper Mt Ogden Bowl Gate": "Trail Closed",
     "Access Gates :: Upper Sister's Gate": "Trail Closed",
-    "Needles :: The Wallow": "Trail Closed"
+    "Needles :: The Wallow": "Trail Open"
   },
   "groomed": [
     "John Paul :: Mt. Ogden Bowl Road",
@@ -82,7 +82,7 @@
     "John Paul :: Janis'": "Trail Open",
     "John Paul :: John Paul Face": "Trail Open",
     "John Paul :: Lower Pyramid": "Trail Open",
-    "John Paul :: Mt. Ogden Bowl": "Trail Closed",
+    "John Paul :: Mt. Ogden Bowl": "Trail Open",
     "John Paul :: Mt. Ogden Bowl Road": "Trail Open",
     "John Paul :: No Name": "Trail Open",
     "John Paul :: Parson's": "Trail Open",
@@ -187,7 +187,7 @@
     "Strawberry :: WFO": "Trail Open",
     "Strawberry :: White Lightning": "Trail Open",
     "Strawberry :: White Room": "Trail Open",
-    "Strawberry :: Wolverine": "Trail Closed",
+    "Strawberry :: Wolverine": "Trail Open",
     "Terrain Parks :: Blue Grouse": "Trail Open",
     "Terrain Parks :: Littlecat Terrain Park": "Trail Open",
     "Terrain Parks :: Orson's": "Trail Closed"
