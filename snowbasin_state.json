@@ -1,9 +1,9 @@
 {
   "gates": {
-    "Access Gates :: Easter Bowl Gate": "Trail Closed",
+    "Access Gates :: Easter Bowl Gate": "Trail Open",
     "Access Gates :: Flank Gate": "Trail Closed",
     "Access Gates :: Lone Tree Gate": "Trail Closed",
-    "Access Gates :: Lower Demoisy Gate": "Trail Closed",
+    "Access Gates :: Lower Demoisy Gate": "Trail Open",
     "Access Gates :: Lower Mt Ogden Bowl Gate": "Trail Closed",
     "Access Gates :: Lower Sister's Gate": "Trail Closed",
     "Access Gates :: Middle Bowl Cirque Gate": "Trail Closed",
@@ -13,7 +13,7 @@
     "Access Gates :: Silicone Gate": "Trail Closed",
     "Access Gates :: Sister's Ridge Gate": "Trail Closed",
     "Access Gates :: Surprise Gate": "Trail Closed",
-    "Access Gates :: The Burn Gate": "Trail Closed",
+    "Access Gates :: The Burn Gate": "Trail Open",
     "Access Gates :: The Wallow": "Trail Closed",
     "Access Gates :: Tram Gate": "Trail Open",
     "Access Gates :: Upper Mt Ogden Bowl Gate": "Trail Closed",
@@ -55,7 +55,7 @@
     "Strawberry :: Upper Elk Ridge"
   ],
   "lifts": {
-    "Lifts :: Allen Peak Tram": "Lift Delayed",
+    "Lifts :: Allen Peak Tram": "Lift On Hold",
     "Lifts :: Becker": "Lift Open",
     "Lifts :: DeMoisy Express": "Lift Open",
     "Lifts :: Grizzly Carpet": "Lift Open",
